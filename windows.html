@@ -1,0 +1,35 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>散席 · 惊悚版下载</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='6' fill='%238f241e'/%3E%3Ctext x='32' y='51' font-size='48' text-anchor='middle' fill='%23f3d9ac'%3E%E5%9B%8D%3C/text%3E%3C/svg%3E">
+<style>body{margin:0;min-height:100svh;background:linear-gradient(90deg,#0a0506fa,#0a050694 53%,#0a050633),url('pc/start.webp') center/cover;color:#eadcc0;display:grid;align-items:center;font:18px/1.8 SimSun,serif;letter-spacing:.12em}main{margin:5vh 8vw}img{display:block;width:min(21vw,34vh);min-width:170px}button,a{font:inherit;cursor:pointer;text-decoration:none;color:#eadcc0;letter-spacing:.09em;margin:1em 1em 1em 0;display:inline-block}button{background:#81291d;border:1px solid #b9644a;padding:.42em 1em}small{font-size:14px;color:#d5c1a4}a:hover,button:hover{color:white}</style>
+<main><img src="pc/heading.png" alt="散席">永和堂　·　七卷惊悚版<br><button id="pczip">下载 Windows 原版 ↓</button><a href="./pc/">进入喜宴　→</a><br><small>Windows 64 位　·　48.13 MB　·　请完整解压后运行<br>含突发声响和纸人近景。突脸保护默认开启。</small></main>
+<script>'use strict';
+const winParts=[["windows-1.bin", 8400000], ["windows-2.bin", 8400000], ["windows-3.bin", 8400000], ["windows-4.bin", 8400000], ["windows-5.bin", 8400000], ["windows-6.bin", 6126804]];
+const winButton=document.getElementById('pczip');
+winButton.onclick=async()=>{
+ winButton.disabled=true;
+ try{
+  winButton.textContent='正在下载 Windows 版…';
+  let done=0;
+  const files=await Promise.all(winParts.map(async([part,len])=>{
+   let error;
+   for(let n=0;n<2;n++){
+    try{
+     const res=await fetch(part,{cache:n?'reload':'default'});
+     if(!res.ok)throw Error(res.status);
+     const blob=await res.blob();if(blob.size!==len)throw Error('length');
+     done+=len;winButton.textContent='正在下载 '+Math.floor(done/48126804*100)+'%';
+     return blob;
+    }catch(e){error=e}
+   }throw error;
+  }));
+  const zip=new Blob(files,{type:'application/zip'});
+  winButton.textContent='正在校验文件…';
+  const digest=new Uint8Array(await crypto.subtle.digest('SHA-256',await zip.arrayBuffer()));
+  if([...digest].map(v=>v.toString(16).padStart(2,'0')).join('')!=='b2e866c3d38a0afc0f7b551fdbb96ec8180daa9f0588edf85a56c268116d218b')throw Error('hash');
+  const a=document.createElement('a');a.href=URL.createObjectURL(zip);
+  a.download='散席-七卷-惊悚版-Windows.zip';document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),120000);
+  winButton.textContent='校验通过 · 再次下载 ↓';
+ }catch(e){winButton.textContent='下载未完成 · 点击重试';console.error(e)}
+ finally{winButton.disabled=false}
+};
+</script></html>

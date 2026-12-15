@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,minimum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#0d0705">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='6' fill='%238f241e'/%3E%3Ctext x='32' y='51' font-size='48' text-anchor='middle' fill='%23f3d9ac'%3E%E5%9B%8D%3C/text%3E%3C/svg%3E">
+<link rel="preload" as="image" href="res/cover.jpg">
+<title>散席 · 七卷惊悚版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="game">
+ <canvas id="room"></canvas>
+ <canvas id="dust"></canvas>
+ <div id="lens"></div>
+ <div id="veil"></div>
+ <div id="surface"></div>
+ <div id="play" class="safe" hidden>
+  <div id="stick" aria-label="移动摇杆"><i class="petals"></i><i id="knob"></i></div>
+  <div id="point" hidden><i></i></div>
+  <button id="action" hidden><span id="actIcon"></span><span id="verb"></span></button>
+  <div id="find" hidden><i>● REC</i><b id="focus"></b></div>
+  <div id="cue" hidden></div>
+  <div id="subtitle" role="status" hidden></div>
+ </div>
+ <section id="start">
+  <div class="paper"></div>
+  <div class="safe">
+   <div class="front">
+    <div class="mark"><span></span>永 和 堂　·　惊 悚 版<span></span></div>
+    <h1 aria-label="散席"><canvas id="calligraphy" width="920" height="488"></canvas><i class="seal">囍</i></h1>
+    <div class="tag">姐姐出嫁的那一晚，家里多了一桌人。</div>
+    <nav><button id="enter" class="major">在线入席</button><button id="choose">选卷</button><button id="setup">设置</button></nav>
+   </div>
+   <button id="protect" data-pref="guard"></button>
+   <button id="pczip" title="原版 Windows 64 位游戏 · 48.13 MB">下载 Windows 惊悚版 ↓</button>
+  </div>
+ </section>
+ <section id="overlay" hidden><div class="safe"><div id="page"></div></div></section>
+ <section id="loading" hidden><div class="circle">囍</div><span id="chapterName"></span><i></i></section>
+ <aside id="turn"><div class="land">囍</div><span>请横屏入席</span></aside>
+</main>
+<script src="title.js"></script>
+<script src="light.js"></script>
+<script src="render.js"></script>
+<script src="system.js"></script>
+<script src="story.js"></script>
+<script src="game.js"></script>
+<script src="desktop.js"></script></body></html>
